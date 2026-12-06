@@ -1,5 +1,3 @@
-# Wavelength Division Multiplexing (WDM) Simulation
-
 ## Aim 
 To simulate a WDM system using Python and analyze channel separation and insertion loss.
 
@@ -51,17 +49,62 @@ Interpret the simulation output.
 	Verify spacing Δλ = 2 nm
 
 ## Sample Output
- <img width="623" height="478" alt="image" src="https://github.com/user-attachments/assets/7569e8ec-3417-4669-b37b-06029f87655a" />
 
- <img width="677" height="466" alt="image" src="https://github.com/user-attachments/assets/e937804f-b55d-4de9-ab1e-155e6bd01d8e" />
+<img width="567" height="916" alt="image" src="https://github.com/user-attachments/assets/bb95ae68-2c1e-4a60-85b1-9a6f8d17d63c" />
 
- <img width="652" height="456" alt="image" src="https://github.com/user-attachments/assets/d22a7a99-0cd4-439e-b49b-b9dde93ab78b" />
+<img width="571" height="463" alt="image" src="https://github.com/user-attachments/assets/afbd1d92-adba-4473-9176-b4c47e57172a" />
 
 ## Python Code 
+```py
+import numpy as np
+import matplotlib.pyplot as plt
 
+w = np.linspace(1545, 1555, 2000)
+center, bw, n = 1550, 0.2, 5
 
+# Individual channels
+for spacing in [0.8]:
+    ch = [np.exp(-(w-(center+(i-2)*spacing))**2/(2*bw**2))
+          for i in range(n)]
+    plt.figure()
+    for i, c in enumerate(ch):
+        plt.plot(w, c, '--', label=f'Ch {i+1}')
+    plt.xlabel("Wavelength (nm)")
+    plt.ylabel("Power")
+    plt.title("Individual WDM Channels")
+    plt.legend()
+    plt.grid()
+    plt.show()
+
+    plt.figure()
+    plt.plot(w, np.sum(ch, axis=0))
+    plt.xlabel("Wavelength (nm)")
+    plt.ylabel("Power")
+    plt.title("Multiplexed WDM Signal")
+    plt.grid()
+    plt.show()
+
+# Effect of channel spacing
+plt.figure()
+for s in [0.2, 0.8, 1.6]:
+    ch = [np.exp(-(w-(center+(i-2)*s))**2/(2*bw**2))
+          for i in range(n)]
+    plt.plot(w, np.sum(ch, axis=0), label=f'Spacing = {s} nm')
+
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Power")
+plt.title("Effect of Channel Spacing in WDM")
+plt.legend()
+plt.grid()
+plt.show()
+```
 ## Sample Output
+
+<img width="382" height="492" alt="image" src="https://github.com/user-attachments/assets/2b2a273d-9918-428e-afcf-dc845872717a" />
+
+<img width="426" height="245" alt="image" src="https://github.com/user-attachments/assets/d0859c61-c590-4275-bffe-8560155767c7" />
 
 
 ## Result 
 
+Channels separated with ~1–2 dB insertion loss.
